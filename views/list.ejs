@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task List</title>
+    <link rel="stylesheet" href="/css/todo.css">
+</head>
+<body>
+    <%- include('navbar')%>
+
+    <div class="list">
+        <h1>To do List</h1>
+        <form action="/multi-delete" method="post">
+            <button class="selected-bttn">Delete Selected Task</button>
+          <ul>
+       <%result.forEach((data)=>{%>
+        <li>
+            <div class="list-title">Title : <%= data.title%></div>
+            <div class="list-description">Description : <%= data.description%></div>
+            <div class="bttn">
+                <input type="checkbox" name="selectedtask" value="<%= data._id%>">
+                  <a class="delete-bttn" href="/delete/<%=data._id%>">Delete</a>
+                  <a class="update-bttn" href="/update/<%= data._id%>">Update</a>
+            </div>
+        </li>
+        <%})%>
+        </ul>
+
+        </form>
+    </div>
+</body>
+</html>
