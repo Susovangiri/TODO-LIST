@@ -2,7 +2,7 @@ import express from 'express';
 import { MongoClient, ObjectId } from 'mongodb';
 const app  =  express();
 app.set('view engine','ejs')
-app.use(express.static('public'));
+app.use(express.static('css'));
 app.use(express.urlencoded({extended:true}))
 const dbName = "node-project";
 const url ="mongodb://localhost:27017";
